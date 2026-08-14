@@ -9,3 +9,4 @@ out
 *.log
 coverage
 artifacts
+tsconfig.tsbuildinfo
