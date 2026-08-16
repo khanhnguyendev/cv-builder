@@ -14,10 +14,10 @@ export interface TopBarProps extends HTMLAttributes<HTMLElement> {
 }
 
 const variantLayout: Record<TopBarVariant, string> = {
-  app: 'h-[60px] px-8 border-b border-stroke-subtle',
-  marketing: 'h-[60px] px-8 border-b border-stroke-subtle',
-  editor: 'h-[56px] px-5 border-b border-stroke-subtle',
-  auth: 'h-[60px] px-8',
+  app: 'h-[60px] px-4 sm:px-6 lg:px-8 border-b border-stroke-subtle',
+  marketing: 'h-[60px] px-4 sm:px-6 lg:px-8 border-b border-stroke-subtle',
+  editor: 'h-[56px] px-3 sm:px-4 lg:px-5 border-b border-stroke-subtle',
+  auth: 'h-[60px] px-4 sm:px-6 lg:px-8',
 };
 
 export function TopBar({
@@ -49,13 +49,13 @@ export function TopBar({
       )}
       {...rest}
     >
-      <div className="flex items-center gap-6 min-w-0">{resolvedLeft}</div>
+      <div className="flex items-center gap-3 sm:gap-6 min-w-0">{resolvedLeft}</div>
       {showCenter && (
         <div className="flex items-center gap-4 flex-1 justify-center min-w-0">
           {center}
         </div>
       )}
-      <div className="flex items-center gap-2">{right}</div>
+      <div className="flex items-center gap-1.5 sm:gap-2">{right}</div>
     </header>
   );
 }

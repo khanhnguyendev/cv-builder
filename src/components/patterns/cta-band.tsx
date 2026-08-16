@@ -26,7 +26,7 @@ export const CTABand = forwardRef<HTMLElement, CTABandProps>(function CTABand(
   return (
     <section
       ref={ref}
-      className={cn('max-w-[1200px] mx-auto px-8 py-20', className)}
+      className={cn('max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20', className)}
       {...rest}
     >
       <Card padding="lg" className="bg-surface-sunken text-center">

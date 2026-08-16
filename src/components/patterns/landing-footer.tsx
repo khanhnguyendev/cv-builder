@@ -59,12 +59,12 @@ export const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(
     return (
       <footer
         ref={ref}
-        className={cn('border-t border-stroke-subtle mt-24', className)}
+        className={cn('border-t border-stroke-subtle mt-16 sm:mt-20 lg:mt-24', className)}
         {...rest}
       >
-        <div className="max-w-[1200px] mx-auto px-8 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8">
-            <div>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8">
+            <div className="col-span-2 md:col-span-1">
               <Wordmark size="md" />
               <p className="text-ds-sm text-content-secondary mt-3 max-w-[280px] leading-relaxed">
                 {blurb}
@@ -95,7 +95,7 @@ export const LandingFooter = forwardRef<HTMLElement, LandingFooterProps>(
               </div>
             ))}
           </div>
-          <div className="mt-12 pt-6 border-t border-stroke-subtle flex items-center justify-between text-ds-xs text-content-tertiary">
+          <div className="mt-10 sm:mt-12 pt-6 border-t border-stroke-subtle flex flex-wrap items-center justify-between gap-3 text-ds-xs text-content-tertiary">
             <span>{copyright}</span>
           </div>
         </div>

@@ -27,8 +27,8 @@ export const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(
       <div
         ref={ref}
         className={cn(
-          'w-[420px] max-w-full bg-surface-raised border border-stroke-subtle',
-          'rounded-ds-xl shadow-ds-md p-8 flex flex-col gap-6',
+          'w-full max-w-[420px] bg-surface-raised border border-stroke-subtle',
+          'rounded-ds-xl shadow-ds-md p-6 sm:p-8 flex flex-col gap-5 sm:gap-6',
           className,
         )}
         {...rest}

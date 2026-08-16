@@ -26,20 +26,20 @@ export function AuthShell({
     >
       <Link
         href={backHref}
-        className="absolute top-6 left-6 z-10 inline-flex items-center gap-2 h-[36px] px-3 rounded-ds-md text-content-secondary hover:text-content-primary hover:bg-surface-sunken text-ds-sm font-medium transition-colors"
+        className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 inline-flex items-center gap-2 h-[36px] px-2.5 sm:px-3 rounded-ds-md text-content-secondary hover:text-content-primary hover:bg-surface-sunken text-ds-sm font-medium transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
-        {backLabel}
+        <span className="hidden sm:inline">{backLabel}</span>
       </Link>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.05]"
       >
-        <span className="font-display text-[300px] font-semibold tracking-ds-display leading-none select-none">
+        <span className="font-display text-[160px] sm:text-[220px] lg:text-[300px] font-semibold tracking-ds-display leading-none select-none">
           CV
         </span>
       </div>
-      <div className="relative z-[1] min-h-screen flex items-center justify-center p-6">
+      <div className="relative z-[1] min-h-screen flex items-center justify-center p-4 sm:p-6">
         {children}
       </div>
     </div>

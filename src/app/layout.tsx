@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Source_Serif_4, Fraunces, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -28,13 +28,19 @@ export const metadata: Metadata = {
   description: 'Build a professional, ATS-compliant CV. Free forever.',
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${serif.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${serif.variable} ${fraunces.variable} ${jetbrainsMono.variable} overflow-x-hidden`}
     >
-      <body className="font-sans">{children}</body>
+      <body className="font-sans overflow-x-hidden">{children}</body>
     </html>
   );
 }

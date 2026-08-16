@@ -217,18 +217,18 @@ export function DashboardClient({ userEmail }: { userEmail: string | null }) {
         />
       }
     >
-      <div className="max-w-[1200px] mx-auto px-8 pt-10 pb-24">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 sm:pb-24">
         {/* Page header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
-            <h1 className="font-display text-ds-3xl font-semibold tracking-ds-display text-content-primary">
+            <h1 className="font-display text-ds-2xl sm:text-ds-3xl font-semibold tracking-ds-display text-content-primary">
               My CVs
             </h1>
-            <p className="text-ds-base text-content-secondary mt-2">
+            <p className="text-ds-sm sm:text-ds-base text-content-secondary mt-2">
               Create as many as you need — one per job application if you like.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <input
               ref={fileRef}
               type="file"
@@ -258,14 +258,14 @@ export function DashboardClient({ userEmail }: { userEmail: string | null }) {
 
         {/* Filter row */}
         {cvs && cvs.length > 0 && (
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
             <SearchInput
               placeholder="Search CVs…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              wrapperClassName="max-w-[360px] flex-1"
+              wrapperClassName="w-full sm:max-w-[360px] sm:flex-1"
             />
-            <div className="flex-1" />
+            <div className="hidden sm:block sm:flex-1" />
             <SegmentedControl
               value={view}
               onChange={(v) => setView(v as ViewMode)}
@@ -273,6 +273,7 @@ export function DashboardClient({ userEmail }: { userEmail: string | null }) {
                 { value: 'grid', ariaLabel: 'Grid view', label: 'Grid' },
                 { value: 'list', ariaLabel: 'List view', label: 'List' },
               ]}
+              className="self-start sm:self-auto"
             />
           </div>
         )}
@@ -326,7 +327,7 @@ export function DashboardClient({ userEmail }: { userEmail: string | null }) {
             />
           </div>
         ) : view === 'grid' ? (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {filtered?.map((cv) => {
               const tpl = templateMeta(cv.data.templateId);
               const variant = TEMPLATE_ID_TO_VARIANT[cv.data.templateId] ?? 'classic';
@@ -393,8 +394,8 @@ export function DashboardClient({ userEmail }: { userEmail: string | null }) {
             })}
           </div>
         ) : (
-          <div className="mt-8">
-            <Card padding="none">
+          <div className="mt-6 sm:mt-8 -mx-4 sm:mx-0 overflow-x-auto">
+            <Card padding="none" className="min-w-[640px] sm:min-w-0">
               <CVListHeader />
               {filtered?.map((cv) => {
                 const tpl = templateMeta(cv.data.templateId);

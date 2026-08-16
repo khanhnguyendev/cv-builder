@@ -28,7 +28,7 @@ export const SectionCard = forwardRef<HTMLDivElement, SectionCardProps>(
   ) {
     return (
       <Card ref={ref} padding="none" className={className} {...rest}>
-        <div className="flex items-center gap-3 px-6 py-4 border-b border-stroke-subtle">
+        <div className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-stroke-subtle">
           {dragHandle && (
             <button
               type="button"
@@ -59,7 +59,7 @@ export const SectionCard = forwardRef<HTMLDivElement, SectionCardProps>(
           )}
           {menu && <div className="ml-auto flex items-center">{menu}</div>}
         </div>
-        <div className="p-6">{children}</div>
+        <div className="p-4 sm:p-6">{children}</div>
       </Card>
     );
   },

@@ -12,7 +12,7 @@ export const BentoFeatureGrid = forwardRef<
     <div
       ref={ref}
       className={cn(
-        'grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[1200px] mx-auto px-8',
+        'grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8',
         className,
       )}
       {...rest}

@@ -1,6 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/data-display/badge';
 import { MiniCVPreview } from '@/components/patterns/mini-cv-preview';
 import { ArrowRight, Check, RotateCcw } from '@/components/ui/icons';
 
@@ -37,19 +36,18 @@ export const HeroSection = forwardRef<HTMLElement, HeroSectionProps>(
       <section
         ref={ref}
         className={cn(
-          'grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16 items-center max-w-[1200px] mx-auto px-8 pt-24 pb-20',
+          'grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 sm:gap-12 lg:gap-16 items-center max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-24 pb-12 sm:pb-16 lg:pb-20',
           className,
         )}
         {...rest}
       >
         <div>
           {eyebrow && (
-            <Badge
-              tone="accent"
-              className="uppercase tracking-ds-wide text-[11.5px]"
+            <div
+              className="inline-flex max-w-full items-center rounded-full bg-accent-soft text-accent uppercase tracking-ds-wide text-[11px] sm:text-[11.5px] font-semibold px-3 py-1 leading-snug"
             >
               {eyebrow}
-            </Badge>
+            </div>
           )}
           <h1
             className={cn(
@@ -79,7 +77,7 @@ export const HeroSection = forwardRef<HTMLElement, HeroSectionProps>(
             <TrustRow items={trustItems} className="mt-6" />
           )}
         </div>
-        <div className="flex justify-center lg:justify-end">
+        <div className="flex justify-center lg:justify-end min-w-0 w-full overflow-hidden">
           {mockup ?? <DefaultHeroMockup />}
         </div>
       </section>
@@ -158,7 +156,7 @@ export function TrustRow({ items, className }: TrustRowProps) {
 
 function DefaultHeroMockup() {
   return (
-    <div className="relative w-full max-w-[440px]">
+    <div className="relative w-full max-w-[360px] sm:max-w-[440px]">
       <div className="rotate-[3deg] rounded-ds-xl overflow-hidden bg-surface-raised border border-stroke-subtle shadow-ds-lg">
         <div className="flex items-center gap-1.5 h-[34px] px-3 bg-surface-sunken border-b border-stroke-subtle">
           <span

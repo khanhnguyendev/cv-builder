@@ -69,17 +69,18 @@ export function PrintClient({ cvId }: { cvId: string }) {
   return (
     <div className="min-h-screen bg-surface-sunken text-content-primary flex flex-col">
       {/* Toolbar lives OUTSIDE .cv-print-root so the print media query hides it. */}
-      <div className="h-[52px] flex items-center justify-between px-6 border-b border-stroke-subtle bg-surface-raised">
+      <div className="h-[52px] flex items-center justify-between px-3 sm:px-6 border-b border-stroke-subtle bg-surface-raised gap-2">
         <Link href={`/cv/${cv.id}`}>
           <Button
             variant="ghost"
             size="sm"
             leadingIcon={<ArrowLeft className="h-4 w-4" />}
           >
-            Back to editor
+            <span className="hidden sm:inline">Back to editor</span>
+            <span className="sm:hidden">Back</span>
           </Button>
         </Link>
-        <div className="hidden sm:flex items-center gap-2 text-ds-xs text-content-tertiary">
+        <div className="hidden md:flex items-center gap-2 text-ds-xs text-content-tertiary">
           <span>Press</span>
           <Kbd>⌘</Kbd>
           <span>/</span>
@@ -93,12 +94,13 @@ export function PrintClient({ cvId }: { cvId: string }) {
           leadingIcon={<Download className="h-4 w-4" />}
           onClick={() => window.print()}
         >
-          Download PDF
+          <span className="hidden sm:inline">Download PDF</span>
+          <span className="sm:hidden">PDF</span>
         </Button>
       </div>
 
       {/* Only descendants of cv-print-root are visible during print. */}
-      <div className="cv-print-root flex-1 flex justify-center py-10">
+      <div className="cv-print-root flex-1 flex justify-center overflow-x-auto py-6 sm:py-10 px-3 sm:px-6">
         <RenderTemplate data={cv.data} />
       </div>
     </div>

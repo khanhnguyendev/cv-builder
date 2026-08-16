@@ -19,14 +19,15 @@ export function DemoBanner({
     <div
       role="status"
       className={cn(
-        'relative flex items-center gap-2 h-[36px] px-4',
-        'bg-info-soft text-info-fg text-ds-sm font-medium justify-center',
+        'relative flex items-start sm:items-center gap-2 min-h-[36px] py-2 pl-4',
+        onDismiss ? 'pr-11' : 'pr-4',
+        'bg-info-soft text-info-fg text-[13px] sm:text-ds-sm font-medium justify-center text-center',
         className,
       )}
       {...rest}
     >
-      <Info className="h-4 w-4 shrink-0" aria-hidden />
-      <span>{message}</span>
+      <Info className="h-4 w-4 shrink-0 mt-0.5 sm:mt-0" aria-hidden />
+      <span className="min-w-0 break-words">{message}</span>
       {onDismiss && (
         <button
           type="button"

@@ -18,7 +18,7 @@ export const TemplatesStrip = forwardRef<HTMLElement, TemplatesStripProps>(
     return (
       <section
         ref={ref}
-        className={cn('max-w-[1200px] mx-auto px-8 py-20', className)}
+        className={cn('max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20', className)}
         {...rest}
       >
         {(heading || description) && (
@@ -35,7 +35,7 @@ export const TemplatesStrip = forwardRef<HTMLElement, TemplatesStripProps>(
             )}
           </div>
         )}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           {children}
         </div>
       </section>

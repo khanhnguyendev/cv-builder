@@ -185,8 +185,8 @@ function EditorTopBar() {
     <TopBar
       variant="editor"
       left={
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard" aria-label="Back to dashboard">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <Link href="/dashboard" aria-label="Back to dashboard" className="shrink-0">
             <Button
               variant="ghost"
               size="sm"
@@ -194,7 +194,9 @@ function EditorTopBar() {
               leadingIcon={<ArrowLeft className="h-4 w-4" />}
             />
           </Link>
-          <Wordmark size="md" />
+          <span className="hidden sm:inline-flex shrink-0">
+            <Wordmark size="md" />
+          </span>
           {editingTitle ? (
             <Input
               inputSize="sm"
@@ -208,22 +210,31 @@ function EditorTopBar() {
                 if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
                 if (e.key === 'Escape') setEditingTitle(false);
               }}
-              wrapperClassName="w-[280px]"
+              wrapperClassName="min-w-0 w-full sm:w-[280px]"
             />
           ) : (
-            <Breadcrumb
-              items={[
-                { label: 'Documents', href: '/dashboard' },
-                { label: cv.title || 'Untitled CV', current: true },
-              ]}
-            />
+            <>
+              {/* Desktop breadcrumb */}
+              <span className="hidden md:inline-flex min-w-0">
+                <Breadcrumb
+                  items={[
+                    { label: 'Documents', href: '/dashboard' },
+                    { label: cv.title || 'Untitled CV', current: true },
+                  ]}
+                />
+              </span>
+              {/* Mobile title only */}
+              <span className="md:hidden font-display text-ds-base font-semibold text-content-primary truncate min-w-0">
+                {cv.title || 'Untitled CV'}
+              </span>
+            </>
           )}
           {!editingTitle && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setEditingTitle(true)}
-              className="text-content-tertiary"
+              className="hidden sm:inline-flex text-content-tertiary shrink-0"
             >
               Rename
             </Button>
@@ -231,13 +242,17 @@ function EditorTopBar() {
         </div>
       }
       right={
-        <div className="flex items-center gap-3">
-          <SaveIndicator />
-          <Badge tone={tpl.ats ? 'accent' : 'warning'}>
-            {tpl.name}
-            {tpl.ats ? ' · ATS' : ' · Non-ATS'}
-          </Badge>
-          <Link href={`/cv/${cv.id}/print`} target="_blank" rel="noopener">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <span className="hidden md:inline-flex">
+            <SaveIndicator />
+          </span>
+          <span className="hidden xl:inline-flex">
+            <Badge tone={tpl.ats ? 'accent' : 'warning'}>
+              {tpl.name}
+              {tpl.ats ? ' · ATS' : ' · Non-ATS'}
+            </Badge>
+          </span>
+          <Link href={`/cv/${cv.id}/print`} target="_blank" rel="noopener" className="hidden md:inline-flex">
             <Button
               variant="secondary"
               size="sm"
@@ -296,7 +311,9 @@ function EditorTopBar() {
               </div>
             </SplitButton>
           </div>
-          <Avatar size={32} initials={initialsFor(cv.data.personal.fullName)} />
+          <span className="hidden sm:inline-flex">
+            <Avatar size={32} initials={initialsFor(cv.data.personal.fullName)} />
+          </span>
         </div>
       }
     />
@@ -411,7 +428,7 @@ function sectionIcon(t: SectionType) {
 
 function EditorFormPane() {
   return (
-    <div className="p-6 space-y-4">
+    <div className="p-4 sm:p-6 space-y-4">
       <PersonalSection />
       <SummarySection />
       <SectionsList />
