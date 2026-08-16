@@ -1,14 +1,29 @@
 import Link from 'next/link';
 import { HAS_SUPABASE } from '@/lib/supabase/env';
+import { supabaseServer } from '@/lib/supabase/server';
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const sb = supabaseServer();
+  const userEmail = sb ? (await sb.auth.getUser()).data.user?.email ?? null : null;
+  const signedIn = !!userEmail;
+
   return (
     <main className="min-h-screen">
       <header className="border-b border-ink-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="text-lg font-semibold tracking-tight">CV Builder</div>
-          <nav className="flex items-center gap-2">
+          <nav className="flex items-center gap-2 text-sm">
+            {signedIn && (
+              <span className="text-ink-600 hidden sm:inline">{userEmail}</span>
+            )}
             <Link href="/dashboard" className="btn">Open app</Link>
+            {signedIn && (
+              <form action="/auth/sign-out" method="post">
+                <button className="btn btn-ghost" type="submit">Sign out</button>
+              </form>
+            )}
           </nav>
         </div>
       </header>
@@ -24,7 +39,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/dashboard" className="btn btn-primary">Start building</Link>
-            <Link href="/sign-in" className="btn">Sign in</Link>
+            {!signedIn && <Link href="/sign-in" className="btn">Sign in</Link>}
           </div>
           {!HAS_SUPABASE && (
             <p className="mt-6 text-sm text-ink-500">
