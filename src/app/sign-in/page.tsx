@@ -10,7 +10,7 @@ export default function SignInPage() {
       <div className="w-full max-w-sm card p-6">
         <h1 className="text-xl font-semibold">Sign in</h1>
         <p className="mt-1 text-sm text-ink-600">
-          We&apos;ll email you a one-time link. No password.
+          Continue with Google, or get a one-time link by email.
         </p>
         <div className="mt-6">
           {HAS_SUPABASE ? (
