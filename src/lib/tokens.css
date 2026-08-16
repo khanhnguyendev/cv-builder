@@ -1,0 +1,134 @@
+/* CV Builder — design system tokens
+   Ported from docs/prototype/_ds/. Consumed by tailwind via var() references. */
+
+:root {
+  color-scheme: light;
+
+  /* neutral — warm paperback scale */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafaf7;
+  --neutral-100: #f4f2ec;
+  --neutral-200: #e7e4db;
+  --neutral-300: #d5d1c4;
+  --neutral-400: #b0ab99;
+  --neutral-500: #89846f;
+  --neutral-600: #65614f;
+  --neutral-700: #484537;
+  --neutral-800: #2b2921;
+  --neutral-900: #1a1813;
+
+  /* accent — deep evergreen */
+  --accent: #0f5f4e;
+  --accent-hover: #0b4a3c;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6f0ec;
+
+  /* semantic */
+  --success: #1e7a4d;
+  --success-soft: #e7f2eb;
+  --success-fg: #14583a;
+  --warning: #b7791f;
+  --warning-soft: #faf0dc;
+  --warning-fg: #835512;
+  --danger: #b4433a;
+  --danger-soft: #f8e8e5;
+  --danger-fg: #8c3129;
+  --info: #3a5a8a;
+  --info-soft: #e9eef6;
+  --info-fg: #2a4468;
+
+  /* surfaces — elevation carried by color */
+  --surface-page: var(--neutral-50);
+  --surface-raised: var(--neutral-0);
+  --surface-sunken: var(--neutral-100);
+  --surface-overlay: var(--neutral-0);
+
+  /* content roles */
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-tertiary: var(--neutral-500);
+  --text-on-accent: var(--accent-fg);
+  --border-subtle: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+
+  /* shadows — restrained, warm */
+  --shadow-xs: 0 0 0 1px rgba(26, 24, 19, 0.06);
+  --shadow-sm: 0 1px 2px rgba(26, 24, 19, 0.06), 0 1px 1px rgba(26, 24, 19, 0.04);
+  --shadow-md: 0 4px 12px rgba(26, 24, 19, 0.08), 0 1px 2px rgba(26, 24, 19, 0.05);
+  --shadow-lg: 0 16px 40px rgba(26, 24, 19, 0.14), 0 2px 8px rgba(26, 24, 19, 0.08);
+  --shadow-focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+
+  /* domain — save indicator */
+  --save-idle: var(--neutral-400);
+  --save-saving: var(--info);
+  --save-saved: var(--success);
+  --save-offline: var(--neutral-500);
+
+  /* domain — ATS */
+  --ats-pass: var(--success);
+  --ats-warn: var(--warning);
+  --ats-error: var(--danger);
+
+  /* type — families & scale */
+  --font-display: var(--font-fraunces), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans-token: var(--font-inter), "Söhne", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono-token: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --tracking-display: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* translucent top-bar */
+  --nav-alpha: rgba(250, 250, 247, 0.82);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --neutral-0: #1c1a16;
+  --neutral-50: #141210;
+  --neutral-100: #201e19;
+  --neutral-200: #2c2a23;
+  --neutral-300: #3a3830;
+  --neutral-400: #585444;
+  --neutral-500: #7c7767;
+  --neutral-600: #9e998a;
+  --neutral-700: #c0bbab;
+  --neutral-800: #e0dbcf;
+  --neutral-900: #f2efe7;
+
+  --accent: #3f9e86;
+  --accent-hover: #57b49c;
+  --accent-fg: #082019;
+  --accent-soft: #16302a;
+
+  --success: #4ca079;
+  --success-soft: #17271f;
+  --success-fg: #84d2af;
+  --warning: #d9a441;
+  --warning-soft: #2a2314;
+  --warning-fg: #e8c684;
+  --danger: #d26e64;
+  --danger-soft: #2a1918;
+  --danger-fg: #e9a39b;
+  --info: #7093c6;
+  --info-soft: #16202e;
+  --info-fg: #aac5e7;
+
+  --surface-page: var(--neutral-50);
+  --surface-raised: var(--neutral-0);
+  --surface-sunken: #100e0c;
+  --surface-overlay: var(--neutral-100);
+
+  --shadow-xs: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent);
+
+  --nav-alpha: rgba(20, 18, 16, 0.82);
+}
+
+@keyframes cvb-spin { to { transform: rotate(360deg); } }
+@keyframes cvb-shimmer { 0% { background-position: -420px 0; } 100% { background-position: 420px 0; } }
+@keyframes cvb-toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cvb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }

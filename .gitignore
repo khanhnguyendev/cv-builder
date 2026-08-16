@@ -10,3 +10,6 @@ out
 coverage
 artifacts
 tsconfig.tsbuildinfo
+
+# Extracted Claude Design prototype (keep the .zip archive, ignore the unpacked HTML)
+docs/prototype/

@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+@import "../lib/tokens.css";
+
 :root {
-  color-scheme: light;
   --page-bg: #f2f2f5;
 }
 
